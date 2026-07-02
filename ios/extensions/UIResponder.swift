@@ -70,9 +70,9 @@ public extension UIResponder {
   static func preloadKeyboardIfNeeded() {
     guard !hasPreloadedKeyboard else { return }
     hasPreloadedKeyboard = true
-    isKeyboardPreloading = true
 
     DispatchQueue.main.async {
+      isKeyboardPreloading = true
       defer { isKeyboardPreloading = false }
       guard let window = UIApplication.shared.activeWindow else { return }
 
